@@ -1,12 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import {
-  Archive,
-  ArchiveRestore,
-  ArrowLeft,
-  Plus,
-  Trash2,
-} from 'lucide-react'
+import { Archive, ArchiveRestore, ArrowLeft, Trash2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { getErrorMessage, isApiError } from '@/shared/api/errors'
@@ -26,7 +20,6 @@ import {
   DOCUMENT_STATE_BADGE_CLASS,
   DOCUMENT_STATE_LABELS,
 } from '../accessMeta'
-import { AddVersionSheet } from '../components/AddVersionSheet'
 import { DeleteDocumentSheet } from '../components/DeleteDocumentSheet'
 import { DocumentDownloadButton } from '../components/DocumentDownloadButton'
 import { DocumentVersions } from '../components/DocumentVersions'
@@ -87,10 +80,8 @@ export function DocumentDetailPage() {
 
   const canRequest = usePermission(PERMISSIONS.DDM_DOWNLOADS_REQUEST)
   const canArchive = usePermission(PERMISSIONS.DDM_DOCUMENTS_ARCHIVE)
-  const canUpload = usePermission(PERMISSIONS.DDM_DOCUMENTS_UPLOAD)
   const canDelete = usePermission(PERMISSIONS.DDM_DOCUMENTS_DELETE)
 
-  const [addVersionOpen, setAddVersionOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
 
   const backButton = (
@@ -156,6 +147,8 @@ export function DocumentDetailPage() {
     return null
   }
 
+  const linkedProject = document.project ?? null
+
   async function handleArchive() {
     if (!document) {
       return
@@ -198,52 +191,53 @@ export function DocumentDetailPage() {
           .filter((part): part is string => Boolean(part))
           .join(' \u00b7 ')}
         actions={
-          <div className="flex flex-wrap gap-2">
-            <DocumentDownloadButton
-              document={document}
-              canRequest={canRequest}
-            />
-            {canArchive ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={archiving}
-                onClick={() =>
-                  void (document.is_archived ? handleUnarchive() : handleArchive())
-                }
-              >
-                {document.is_archived ? (
-                  <ArchiveRestore aria-hidden="true" />
-                ) : (
-                  <Archive aria-hidden="true" />
-                )}
-                {document.is_archived ? 'Unarchive' : 'Archive'}
-              </Button>
-            ) : null}
-            {canUpload ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setAddVersionOpen(true)}
-              >
-                <Plus aria-hidden="true" />
-                New version
-              </Button>
-            ) : null}
-            {canDelete ? (
-              <Button
-                type="button"
-                variant="destructive"
-                size="sm"
-                onClick={() => setDeleteOpen(true)}
-              >
-                <Trash2 aria-hidden="true" />
-                Delete
-              </Button>
-            ) : null}
-          </div>
+          linkedProject ? (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => navigate(`/pmms/projects/${linkedProject.id}`)}
+            >
+              View project
+            </Button>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              <DocumentDownloadButton
+                document={document}
+                canRequest={canRequest}
+              />
+              {canArchive ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={archiving}
+                  onClick={() =>
+                    void (document.is_archived
+                      ? handleUnarchive()
+                      : handleArchive())
+                  }
+                >
+                  {document.is_archived ? (
+                    <ArchiveRestore aria-hidden="true" />
+                  ) : (
+                    <Archive aria-hidden="true" />
+                  )}
+                  {document.is_archived ? 'Unarchive' : 'Archive'}
+                </Button>
+              ) : null}
+              {canDelete ? (
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => setDeleteOpen(true)}
+                >
+                  <Trash2 aria-hidden="true" />
+                  Delete
+                </Button>
+              ) : null}
+            </div>
+          )
         }
       />
 
@@ -324,14 +318,6 @@ export function DocumentDetailPage() {
         </div>
         <DocumentVersions versions={document.versions ?? []} />
       </section>
-
-      {canUpload ? (
-        <AddVersionSheet
-          documentId={document.id}
-          open={addVersionOpen}
-          onOpenChange={setAddVersionOpen}
-        />
-      ) : null}
 
       {canDelete ? (
         <DeleteDocumentSheet

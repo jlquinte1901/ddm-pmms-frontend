@@ -6,11 +6,16 @@ import type {
   DocumentDownloadRequest,
   DocumentVersion,
   Paginated,
+  Permission,
   Project,
   ProjectCategory,
+  Role,
   UserSummary,
 } from '@/shared/types/api'
+import type { AdminUser } from '@/features/admin/users/types'
+import type { AuditLogEntry } from '@/features/admin/audit/types'
 import type { DashboardResponse } from '@/features/pmms/dashboard/types'
+import type { ProjectReportResponse } from '@/features/pmms/reports/types'
 import type {
   ProjectHistoryEntry,
   ProjectUpdateEntry,
@@ -81,6 +86,55 @@ export function dashboardErrorHandler(
 ) {
   return http.get('*/api/v1/pmms/dashboard', () =>
     HttpResponse.json({ message: body.message, code: body.code }, { status }),
+  )
+}
+
+export function projectReportHandler(report: ProjectReportResponse) {
+  return http.get('*/api/v1/pmms/reports/projects', () =>
+    HttpResponse.json(report),
+  )
+}
+
+export function projectReportErrorHandler(
+  status: number,
+  body: { message: string; code: string },
+) {
+  return http.get('*/api/v1/pmms/reports/projects', () =>
+    HttpResponse.json({ message: body.message, code: body.code }, { status }),
+  )
+}
+
+export function usersHandler(users: Paginated<AdminUser>) {
+  return http.get('*/api/v1/users', () => HttpResponse.json(users))
+}
+
+export function userDetailHandler(user: AdminUser) {
+  return http.get('*/api/v1/users/:userId', () =>
+    HttpResponse.json({ data: user }),
+  )
+}
+
+export function rolesHandler(roles: Paginated<Role>) {
+  return http.get('*/api/v1/roles', () => HttpResponse.json(roles))
+}
+
+export function roleDetailHandler(role: Role) {
+  return http.get('*/api/v1/roles/:roleId', () =>
+    HttpResponse.json({ data: role }),
+  )
+}
+
+export function permissionsHandler(permissions: Paginated<Permission>) {
+  return http.get('*/api/v1/permissions', () => HttpResponse.json(permissions))
+}
+
+export function auditLogsHandler(logs: Paginated<AuditLogEntry>) {
+  return http.get('*/api/v1/audit-logs', () => HttpResponse.json(logs))
+}
+
+export function auditLogDetailHandler(entry: AuditLogEntry) {
+  return http.get('*/api/v1/audit-logs/:auditLogId', () =>
+    HttpResponse.json({ data: entry }),
   )
 }
 

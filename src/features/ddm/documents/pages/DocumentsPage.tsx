@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { getErrorMessage } from '@/shared/api/errors'
 import { usePermission } from '@/shared/auth/usePermission'
@@ -41,7 +39,6 @@ export function DocumentsPage() {
   const { data, isPending, isError, error, refetch } = useDocuments(params)
   const categoriesQuery = useDocumentCategories()
 
-  const canUpload = usePermission(PERMISSIONS.DDM_DOCUMENTS_UPLOAD)
   const canArchive = usePermission(PERMISSIONS.DDM_DOCUMENTS_ARCHIVE)
   const canRequest = usePermission(PERMISSIONS.DDM_DOWNLOADS_REQUEST)
   const canViewDeleted = usePermission(PERMISSIONS.DDM_DOCUMENTS_DELETE)
@@ -82,22 +79,12 @@ export function DocumentsPage() {
         title="Documents"
         description="The departmental document repository, filtered and paginated on the server."
         actions={
-          <>
-            {data ? (
-              <p className="text-xs text-muted-foreground">
-                {data.meta.total.toLocaleString('en-US')}{' '}
-                {data.meta.total === 1 ? 'document' : 'documents'} in scope
-              </p>
-            ) : null}
-            {canUpload ? (
-              <Button asChild>
-                <Link to="/ddm/documents/new">
-                  <Plus aria-hidden="true" />
-                  Upload document
-                </Link>
-              </Button>
-            ) : null}
-          </>
+          data ? (
+            <p className="text-xs text-muted-foreground">
+              {data.meta.total.toLocaleString('en-US')}{' '}
+              {data.meta.total === 1 ? 'document' : 'documents'} in scope
+            </p>
+          ) : null
         }
       />
 
@@ -138,10 +125,6 @@ export function DocumentsPage() {
             hasFilters ? (
               <Button type="button" variant="outline" onClick={clearFilters}>
                 Clear filters
-              </Button>
-            ) : canUpload ? (
-              <Button asChild>
-                <Link to="/ddm/documents/new">Upload document</Link>
               </Button>
             ) : undefined
           }

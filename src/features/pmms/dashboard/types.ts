@@ -27,6 +27,14 @@ export type DashboardYearCount = {
 }
 
 /**
+ * Filters the dashboard endpoint accepts. The screen currently uses the year
+ * so the category breakdown can be narrowed to one implementation year.
+ */
+export type DashboardParams = {
+  implementation_year?: number
+}
+
+/**
  * Mirrors ProjectFilter::toArray(). A null value means "no filter".
  */
 export type DashboardFilters = {

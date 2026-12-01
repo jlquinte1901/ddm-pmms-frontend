@@ -337,6 +337,10 @@ No DDM reports, request-cancel, document-activity, or specific-version download 
 | `POST /api/v1/pmms/projects/{pmmsProject}/terminate`, `/reopen`, `/reassign` | `pmms.projects.administer` | Terminate: `reason`; reopen: `reason`, `progress_percentage` (0–99); reassign: `assigned_pe_id`, `reason`. |
 | `DELETE /api/v1/pmms/projects/{pmmsProject}` | `pmms.projects.administer` | Soft-delete; body requires `reason`; returns `204`. |
 | `POST /api/v1/pmms/projects/{pmmsDeletedProject}/restore` | `pmms.projects.administer` | Restore; body requires `reason`. |
+| `GET /api/v1/pmms/projects/{pmmsProject}/documents` | Either project-view permission plus owner/scope check | Project supporting documents (the `documents` table with `project_id` set). Returns `{ data: Document[] }`; each row includes `can_download`. |
+| `POST /api/v1/pmms/projects/{pmmsProject}/documents` | `pmms.projects.manage-own` plus owner check | Multipart upload (`category_id`, `title`, optional `reference_no`, `document_date`, `description`, `remarks`, `access_level`, required `file`). The category must be an active DDM category. Returns `201`. |
+| `POST /api/v1/pmms/projects/{pmmsProject}/documents/{document}/versions` | `pmms.projects.manage-own` plus owner check | Multipart new version (`file`, optional `change_note`). Returns `201`. |
+| `GET /api/v1/pmms/projects/{pmmsProject}/documents/{document}/download` | Either project-view permission plus owner/scope check; `can_download` = owning PE or `ddm.downloads.direct` | Streams the current version with `X-Content-Type-Options: nosniff`. |
 | `GET /api/v1/pmms/dashboard` | `pmms.dashboard.view` and either project-view permission | Raw JSON dashboard object. Filters are the project filters; response contains `filters`, `generated_at`, `counts`, `totals`, `average_progress`, `by_category`, `by_year`, and `watchlist`. |
 | `GET /api/v1/pmms/reports/projects` | `pmms.reports.view` and either project-view permission | Raw JSON report summary with `filters`, `group_by`, `totals`, `groups`, `generated_at`. Filters include `group_by` (`status`, `indicator`, `category`, `implementation_year`, `assigned_pe`, `fund_source`, `region`, `lgu`, `contractor`). |
 | `GET /api/v1/pmms/reports/projects/export` | `pmms.reports.view` and either project-view permission | CSV stream; filters use project filter fields. |
@@ -356,7 +360,7 @@ These routes are referenced by product specifications or earlier drafts, but are
 | Download a selected historical document version | `/ddm/documents/{id}/versions/{n}/download` | Not registered. Versions are returned in document detail, but only current-version download is routed. |
 | List active Project Engineers for reassignment | `/pmms/engineers` | Not registered; do not use `/users` unless the caller has `users.manage` and product requirements permit it. |
 | Correct project planned dates after start | Earlier draft placed under `/projects/{id}/administer/correct-dates` | Not registered. |
-| PMMS supporting-document list, upload, download, categories | Earlier draft used `/pmms/projects/{id}/documents...` | No project-document routes are registered. |
+| PMMS supporting-document list, upload, download | `/pmms/projects/{pmmsProject}/documents...` | **Registered.** Upload/version are owner-only under `pmms.projects.manage-own`; Admin/Super Admin see the list read-only. Categories are the existing DDM categories. |
 
 ### 4.5 Contract mismatches to resolve before dependent features
 
