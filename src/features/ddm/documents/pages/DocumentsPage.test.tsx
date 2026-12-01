@@ -190,9 +190,11 @@ describe('DocumentsPage', () => {
     })
   })
 
-  it('shows the upload link only with the upload permission', async () => {
+  it('does not show a DDM upload action because uploads happen on projects', async () => {
     server.use(
-      documentsHandler(makePaginated([makeDocument()])),
+      documentsHandler(
+        makePaginated([makeDocument({ id: 7, title: 'Annual Budget Report' })]),
+      ),
       documentCategoriesHandler(categories),
     )
 
@@ -201,9 +203,10 @@ describe('DocumentsPage', () => {
       'ddm.documents.upload',
     ])
 
+    expect(await screen.findByText('Annual Budget Report')).toBeInTheDocument()
     expect(
-      await screen.findByRole('link', { name: 'Upload document' }),
-    ).toHaveAttribute('href', '/ddm/documents/new')
+      screen.queryByRole('link', { name: 'Upload document' }),
+    ).not.toBeInTheDocument()
   })
 
   it('shows an error state when the list is forbidden', async () => {

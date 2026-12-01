@@ -5,21 +5,23 @@ import { RequireGuest } from '@/shared/auth/RequireGuest'
 import { RequirePermission } from '@/shared/auth/RequirePermission'
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
+import { UsersPage } from '@/features/admin/users/pages/UsersPage'
+import { RolesPage } from '@/features/admin/roles/pages/RolesPage'
+import { AuditLogsPage } from '@/features/admin/audit/pages/AuditLogsPage'
 import { DashboardPage } from '@/features/pmms/dashboard/pages/DashboardPage'
 import { DocumentDetailPage } from '@/features/ddm/documents/pages/DocumentDetailPage'
 import { DocumentsPage } from '@/features/ddm/documents/pages/DocumentsPage'
-import { NewDocumentPage } from '@/features/ddm/documents/pages/NewDocumentPage'
 import { DownloadRequestsPage } from '@/features/ddm/downloadRequests/pages/DownloadRequestsPage'
 import { CategoriesPage } from '@/features/ddm/categories/pages/CategoriesPage'
 import { NewProjectPage } from '@/features/pmms/projects/pages/NewProjectPage'
 import { EditProjectPage } from '@/features/pmms/projects/pages/EditProjectPage'
 import { ProjectDetailPage } from '@/features/pmms/projects/pages/ProjectDetailPage'
 import { ProjectsPage } from '@/features/pmms/projects/pages/ProjectsPage'
+import { ReportsPage } from '@/features/pmms/reports/pages/ReportsPage'
 import { AppShell } from './layouts/AppShell'
 import { LandingRedirect } from './pages/LandingRedirect'
 import { NoAccessPage } from './pages/NoAccessPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
 import { RouteErrorPage } from './RouteErrorPage'
 
 const PROJECT_VIEW_PERMISSIONS = [
@@ -108,10 +110,7 @@ export const router = createBrowserRouter([
             path: 'pmms/reports',
             element: (
               <RequirePermission permission={PERMISSIONS.PMMS_REPORTS_VIEW}>
-                <PlaceholderPage
-                  title="PMMS reports"
-                  description="Filtered project summaries and CSV export."
-                />
+                <ReportsPage />
               </RequirePermission>
             ),
           },
@@ -120,14 +119,6 @@ export const router = createBrowserRouter([
             element: (
               <RequirePermission permission={PERMISSIONS.DDM_DOCUMENTS_VIEW}>
                 <DocumentsPage />
-              </RequirePermission>
-            ),
-          },
-          {
-            path: 'ddm/documents/new',
-            element: (
-              <RequirePermission permission={PERMISSIONS.DDM_DOCUMENTS_UPLOAD}>
-                <NewDocumentPage />
               </RequirePermission>
             ),
           },
@@ -159,10 +150,7 @@ export const router = createBrowserRouter([
             path: 'admin/users',
             element: (
               <RequirePermission permission={PERMISSIONS.USERS_MANAGE}>
-                <PlaceholderPage
-                  title="Users"
-                  description="User administration, roles, and per-user Viewer access."
-                />
+                <UsersPage />
               </RequirePermission>
             ),
           },
@@ -170,10 +158,7 @@ export const router = createBrowserRouter([
             path: 'admin/roles',
             element: (
               <RequirePermission permission={PERMISSIONS.ROLES_MANAGE}>
-                <PlaceholderPage
-                  title="Roles and permissions"
-                  description="The registered roles and their permissions."
-                />
+                <RolesPage />
               </RequirePermission>
             ),
           },
@@ -181,10 +166,7 @@ export const router = createBrowserRouter([
             path: 'admin/audit-logs',
             element: (
               <RequirePermission permission={PERMISSIONS.AUDIT_VIEW}>
-                <PlaceholderPage
-                  title="Audit trail"
-                  description="Read-only system audit records across the modules."
-                />
+                <AuditLogsPage />
               </RequirePermission>
             ),
           },

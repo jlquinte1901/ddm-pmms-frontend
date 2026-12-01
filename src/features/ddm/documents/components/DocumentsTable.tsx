@@ -58,12 +58,17 @@ export function DocumentsTable({
         <tbody className="divide-y">
           {documents.map((document) => {
             const busy = busyId === document.id
+            const project = document.project ?? null
 
             return (
               <tr key={document.id} className="align-top">
                 <td className="px-4 py-3">
                   <Link
-                    to={`/ddm/documents/${document.id}`}
+                    to={
+                      project
+                        ? `/pmms/projects/${project.id}`
+                        : `/ddm/documents/${document.id}`
+                    }
                     className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {document.title}
@@ -74,6 +79,11 @@ export function DocumentsTable({
                   {document.category ? (
                     <p className="text-xs text-muted-foreground">
                       {document.category.name}
+                    </p>
+                  ) : null}
+                  {project ? (
+                    <p className="text-xs text-muted-foreground">
+                      Project: {project.project_name}
                     </p>
                   ) : null}
                 </td>
@@ -106,6 +116,15 @@ export function DocumentsTable({
                   {formatDate(document.document_date)}
                 </td>
                 <td className="px-4 py-3">
+                  {project ? (
+                    <div className="flex justify-end">
+                      <Button asChild variant="ghost" size="sm">
+                        <Link to={`/pmms/projects/${project.id}`}>
+                          View project
+                        </Link>
+                      </Button>
+                    </div>
+                  ) : (
                   <div className="flex flex-wrap justify-end gap-2">
                     <DocumentDownloadButton
                       document={document}
@@ -132,6 +151,7 @@ export function DocumentsTable({
                       </Button>
                     ) : null}
                   </div>
+                  )}
                 </td>
               </tr>
             )

@@ -202,6 +202,11 @@ export type DocumentVersion = {
 export type Document = {
   id: number
   category?: DocumentCategory | null
+  project?: {
+    id: number
+    project_name: string
+    implementation_year: number
+  } | null
   title: string
   reference_no: string | null
   document_date: string | null

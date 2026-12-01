@@ -10,6 +10,7 @@ import {
   NotFoundState,
 } from '@/shared/components/states'
 import { getIndicatorMeta } from '../../shared/indicatorMeta'
+import { ProjectDocuments } from '../../documents/components/ProjectDocuments'
 import { ProjectActions } from '../components/ProjectActions'
 import { ProjectAdminActions } from '../components/ProjectAdminActions'
 import { ProjectHistory } from '../components/ProjectHistory'
@@ -123,6 +124,7 @@ export function ProjectDetailPage() {
       <ProjectActions project={project} />
       <ProjectAdminActions project={project} />
       <ProjectInformation project={project} />
+      <ProjectDocuments project={project} />
 
       <div className="space-y-6">
         <ProgressReports projectId={project.id} />

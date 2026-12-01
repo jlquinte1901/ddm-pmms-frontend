@@ -11,6 +11,8 @@ import type {
   Role,
 } from '@/shared/types/api'
 import type { DashboardResponse } from '@/features/pmms/dashboard/types'
+import type { ProjectReportResponse } from '@/features/pmms/reports/types'
+import type { AuditLogEntry } from '@/features/admin/audit/types'
 import type {
   ProjectHistoryEntry,
   ProjectUpdateEntry,
@@ -324,6 +326,55 @@ export function makeDashboardResponse(
     by_category: [],
     by_year: [],
     watchlist: [],
+    ...overrides,
+  }
+}
+
+export function makeProjectReport(
+  overrides: Partial<ProjectReportResponse> = {},
+): ProjectReportResponse {
+  return {
+    filters: {
+      implementation_year: null,
+      project_category_id: null,
+      status: null,
+      indicator: null,
+      assigned_pe_id: null,
+      contractor: null,
+      fund_source: null,
+      region: null,
+      lgu: null,
+      q: null,
+    },
+    group_by: 'status',
+    totals: {
+      count: 0,
+      contract_amount: '0.00',
+      revised_amount: '0.00',
+      average_progress: 0,
+    },
+    groups: [],
+    generated_at: '2026-12-01T10:00:00+08:00',
+    ...overrides,
+  }
+}
+
+export function makeAuditLog(
+  overrides: Partial<AuditLogEntry> = {},
+): AuditLogEntry {
+  return {
+    id: 1,
+    module: 'pmms',
+    action: 'project_updated',
+    auditable_type: 'App\\Models\\Project',
+    auditable_id: 10,
+    old_values: { status: 'ongoing' },
+    new_values: { status: 'completed' },
+    context: null,
+    ip_address: '127.0.0.1',
+    request_id: null,
+    user: { id: 2, full_name: 'Super Admin' },
+    created_at: '2026-12-01T10:00:00+08:00',
     ...overrides,
   }
 }
